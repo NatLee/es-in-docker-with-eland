@@ -1,2 +1,2 @@
 -r requirements.txt
-nbconvert==7.17.2
+nbconvert==7.18.0
