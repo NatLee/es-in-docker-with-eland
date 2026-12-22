@@ -1,6 +1,6 @@
-// Takes the Kibana Discover screenshots in the README (light and dark).
+// Takes the Kibana Discover screenshots in docs/setup.md (light and dark; docs/images/gallery/ has cropped copies for the README).
 //
-// Run it after the quick start, the smoke test and the data view request from the README, with a
+// Run it after the quick start, the smoke test and the data view request from docs/setup.md, with a
 // Chromium-based browser and puppeteer-core installed somewhere outside this repository:
 //   npm install --prefix /tmp/capture puppeteer-core
 //   NODE_PATH=/tmp/capture/node_modules BROWSER=/path/to/chrome-or-edge \
@@ -16,7 +16,7 @@ const [envFile = '.env', out = 'kibana.png', theme = 'light'] = process.argv.sli
 const env = Object.fromEntries(fs.readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter((line) => /^[A-Z_]+=/.test(line)).map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]));
 const base = `http://localhost:${env.KIBANA_PORT || 5601}`;
-// The same link as the README: the tutorial data view, all of 2024, histogram split by index.
+// The same link as docs/setup.md: the tutorial data view, all of 2024, histogram split by index.
 const discover = "/app/discover#/?_g=(time:(from:'2024-01-01T00:00:00.000Z',to:'2025-01-01T00:00:00.000Z'))"
   + '&_a=(dataSource:(dataViewId:eland-tutorial,type:dataView),breakdownField:_index)';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

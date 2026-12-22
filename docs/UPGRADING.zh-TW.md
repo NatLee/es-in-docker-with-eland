@@ -22,7 +22,7 @@ docker compose --env-file .env.v9 up -d --wait --wait-timeout 300
 bash dev-cp-cert.sh --env-file .env.v9
 ```
 
-依 README 建立 Python 環境並安裝套件，再於每個 Python 指令指定同一份設定檔：
+依[安裝指南](setup.zh-TW.md#快速開始)建立 Python 環境並安裝套件，再於每個 Python 指令指定同一份設定檔：
 
 ```bash
 ELASTIC_ENV_FILE=.env.v9 python scripts/check_connection.py

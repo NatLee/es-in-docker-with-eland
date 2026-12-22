@@ -22,7 +22,7 @@ docker compose --env-file .env.v9 up -d --wait --wait-timeout 300
 bash dev-cp-cert.sh --env-file .env.v9
 ```
 
-Create the Python environment and install packages as described in the README, then use the matching configuration for every Python command:
+Create the Python environment and install packages as described in the [setup guide](setup.md#quick-start), then use the matching configuration for every Python command:
 
 ```bash
 ELASTIC_ENV_FILE=.env.v9 python scripts/check_connection.py
