@@ -10,7 +10,7 @@ Every version is written in exactly one file, and everything else reads it from 
   CI starts exactly that version, and the badge in the README reads it. Upgrading the tutorial is a
   one-line change to that file; CI then runs the whole tutorial against the new version. Your own `.env`
   keeps the version it was created with, see [Upgrading and migration](UPGRADING.md).
-- **Python packages**: [requirements.txt](../requirements.txt). Dependabot proposes updates every week.
+- **Python packages**: [requirements.txt](../requirements.txt). Updated by hand, see below.
 - **Supported server major**: taken from the installed Elasticsearch Python client, which only talks to
   servers of its own major version. The scripts and notebooks check this for you and say which side to
   change if the two don't match.
@@ -44,12 +44,11 @@ shell script and a check that they keep LF line endings in a Windows-style check
 Docker, runs the smoke test twice and executes both notebooks. New commits cancel superseded runs,
 actions are pinned to commit SHAs, and failure diagnostics are kept for seven days.
 
-[Dependabot](../.github/dependabot.yml) checks pip and Actions updates weekly and groups them per
-ecosystem. Major pip upgrades need a separate compatibility review. Dependabot ignores NumPy `>=2.5`
-because that series needs Python 3.12 or later and this tutorial still supports 3.11. Revisit this limit
-when the tutorial's minimum Python version changes; even minor package updates must pass the full Python
-matrix. Dependabot can't read `.env` files, so it won't propose Elastic Stack updates; see
-[Upgrading and migration](UPGRADING.md#maintaining-the-tutorial-baseline) for that.
+Dependencies are updated by hand; nothing opens update PRs. Major pip upgrades need a separate
+compatibility review. Keep NumPy below 2.5: that series needs Python 3.12 or later and this tutorial
+still supports 3.11. Revisit this limit when the tutorial's minimum Python version changes; even minor
+package updates must pass the full Python matrix. For the Elastic Stack itself, see
+[Upgrading and migration](UPGRADING.md#maintaining-the-tutorial-baseline).
 
 The images in the README and these docs are drawn from HTML sources in [docs/images/src/](images/src/); the
 terminal output, the Kibana screen and the numbers in the diagrams come from a real run.

@@ -103,7 +103,7 @@ Notebook 與 smoke test 共用 `eland-tutorial-flights-v1`、`eland-tutorial-eve
 | [安裝指南](docs/setup.zh-TW.md) | 需求、每個步驟、在 Kibana 看資料、設定、日常操作、常見問題 |
 | [Eland 怎麼跟 Elasticsearch 溝通](docs/eland.zh-TW.md) | 哪些事在哪裡執行、哪個工具適合做什麼、10,000 筆為什麼不是上限 |
 | [升級與遷移](docs/UPGRADING.zh-TW.md) | 從 8.x 遷移、保留既有資料、換新的 Elastic 版本 |
-| [維護](docs/maintenance.zh-TW.md) | 版本寫在哪裡、測試、CI 和 Dependabot |
+| [維護](docs/maintenance.zh-TW.md) | 版本寫在哪裡、測試和 CI |
 
 ## 授權
 
