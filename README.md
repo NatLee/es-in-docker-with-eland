@@ -106,7 +106,7 @@ the sample document IDs, and extra documents change the expected counts.
 | [Setup guide](docs/setup.md) | Requirements, every step, looking at the data in Kibana, settings, everyday commands, troubleshooting |
 | [How Eland talks to Elasticsearch](docs/eland.md) | What runs where, which tool to use for what, and the 10,000 limit that isn't one |
 | [Upgrading and migration](docs/UPGRADING.md) | Moving from 8.x, keeping your data, new Elastic versions |
-| [Maintenance](docs/maintenance.md) | Where versions are pinned, tests, CI and Dependabot |
+| [Maintenance](docs/maintenance.md) | Where versions are pinned, tests and CI |
 
 ## License
 

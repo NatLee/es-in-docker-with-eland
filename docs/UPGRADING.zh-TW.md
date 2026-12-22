@@ -58,7 +58,7 @@ Elasticsearch 無法將升級後的資料目錄降版。需要復原時，應建
 每次規劃更新時：
 
 1. 閱讀官方版本說明與相容性文件，選定明確的 Elastic Stack 版本，維持 Elasticsearch 與 Kibana 一致；同時檢查 Eland、Elasticsearch Python client、pandas 與 Python 需求。
-2. 修改 `.env.example` 的 `STACK_VERSION`。Elastic 版本只寫在這裡，Compose、CI 與 README 的徽章都從這裡讀；套件版本則在 `requirements.txt`。Dependabot 讀不懂 `.env` 檔，不會提出 Elastic Stack 的更新，請自行留意 Elastic 的版本說明。
+2. 修改 `.env.example` 的 `STACK_VERSION`。Elastic 版本只寫在這裡，Compose、CI 與 README 的徽章都從這裡讀；套件版本則在 `requirements.txt`。更新不會自動提出，請自行留意 Elastic 的版本說明。
    模板更新不會覆寫使用者的私人 `.env`。要把既有環境升到同一主版本的新版時，修改該 `.env` 的 `STACK_VERSION`，再執行 `docker compose up -d --wait --wait-timeout 300`。Elasticsearch 會就地升級資料且無法降回，資料重要時請先建立快照。繼續使用既有環境時，請保留已產生的 Kibana 加密金鑰。
 3. 使用獨立 Compose 專案、未使用的連接埠與全新虛擬環境驗證。執行 `python -m pip check`、離線單元測試、smoke test 與兩份 Notebook。確認重跑不會累加筆數、TLS 驗證正常，且停止／啟動後資料仍存在。
 4. 在變更說明中記錄版本與實際驗證結果，清楚區分靜態檢查與連線叢集測試。自動提出的套件更新仍需審查與驗證。
